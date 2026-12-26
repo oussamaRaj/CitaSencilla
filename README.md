@@ -4,7 +4,7 @@ Web para pedir cita online en peluquerías, barberías, centros de estética y n
 
 ![Portada de CitaSencilla](capturas/portada.png)
 
-**Estado:** terminada y a punto de publicarse. Novedades en [Instagram](https://www.instagram.com/citasencilla/).
+**Estado:** terminada y a punto de publicarse. Novedades en [Instagram](https://www.instagram.com/citasencilla.es/).
 
 ## Qué hace
 
