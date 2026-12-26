@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Ajustes | CitaSencilla</title>
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/forms.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <script type="module" src="../js/cuenta.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<header class="cabecera">
+    <nav aria-label="Principal">
+        <a class="marca" href="negocios.html"><img src="../assets/img/logo.svg" alt=""><span>CitaSencilla</span></a>
+        <a href="negocios.html">Negocios</a>
+        <a href="citas.html">Mis citas</a>
+        <a class="cuenta" href="cuenta.html" aria-current="page">Ajustes</a>
+        <button class="boton-texto" type="button" id="salir">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="contenido contenido-estrecho ajustes">
+    <h1>Ajustes</h1>
+    <p id="estado" role="status">Cargando tus datos…</p>
+
+    <div id="ajustes" hidden>
+        <nav class="ajustes-menu" id="menu" aria-label="Ajustes">
+            <a href="#datos">Datos personales</a>
+            <a href="#acceso">Acceso y seguridad</a>
+            <a href="#negocio">Mi negocio</a>
+            <a href="#ayuda">Ayuda y legal</a>
+            <a class="peligro" href="#eliminar">Eliminar la cuenta</a>
+        </nav>
+        <div>
+            <a class="ajustes-volver" href="#">Volver a Ajustes</a>
+            <section class="ajustes-grupo" id="datos" aria-labelledby="datos-titulo" hidden>
+                <h2 id="datos-titulo" tabindex="-1">Datos personales</h2>
+                <div class="ajustes-filas">
+                    <div class="ajuste" id="ajuste-nombre">
+                        <h3>Nombre</h3>
+                        <p class="ajuste-valor" id="valor-nombre"></p>
+                        <button class="boton-texto" type="button" data-abrir aria-expanded="false" aria-controls="panel-nombre">Cambiar<span class="oculto"> nombre</span></button>
+                        <p class="ajuste-hecho" role="status"></p>
+                        <div class="ajuste-panel" id="panel-nombre" hidden>
+                        <form id="formulario-nombre" novalidate>
+                            <div class="campo">
+                                <label for="nombre">Nombre y apellidos</label>
+                                <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="nombre-error">
+                                <span class="error" id="nombre-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton" type="submit">Guardar</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                    <div class="ajuste" id="ajuste-telefono">
+                        <h3>Teléfono</h3>
+                        <p class="ajuste-valor" id="valor-telefono"></p>
+                        <button class="boton-texto" type="button" data-abrir aria-expanded="false" aria-controls="panel-telefono">Cambiar<span class="oculto"> teléfono</span></button>
+                        <p class="ajuste-hecho" role="status"></p>
+                        <div class="ajuste-panel" id="panel-telefono" hidden>
+                        <form id="formulario-telefono" novalidate>
+                            <div class="campo">
+                                <label for="telefono">Teléfono</label>
+                                <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" aria-describedby="telefono-ayuda telefono-error">
+                                <span class="ayuda" id="telefono-ayuda">Lo ven los negocios donde reservas, por si tienen que avisarte. Déjalo vacío para quitarlo.</span>
+                                <span class="error" id="telefono-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton" type="submit">Guardar</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="ajustes-grupo" id="acceso" aria-labelledby="acceso-titulo" hidden>
+                <h2 id="acceso-titulo" tabindex="-1">Acceso y seguridad</h2>
+                <div class="ajustes-filas">
+                    <div class="ajuste" id="ajuste-correo">
+                        <h3>Correo</h3>
+                        <p class="ajuste-valor" id="valor-correo"></p>
+                        <button class="boton-texto" type="button" data-abrir aria-expanded="false" aria-controls="panel-correo">Cambiar<span class="oculto"> correo</span></button>
+                        <p class="ajuste-hecho" role="status"></p>
+                        <div class="ajuste-panel" id="panel-correo" hidden>
+                        <form id="formulario-correo" novalidate>
+                            <p class="suave">Con el correo entras y recibes los avisos. Enviaremos un código al nuevo para comprobar que es tuyo.</p>
+                            <div class="campo">
+                                <label for="correo-nuevo">Correo nuevo</label>
+                                <input id="correo-nuevo" name="correo-nuevo" type="email" autocomplete="email" maxlength="255" required aria-describedby="correo-nuevo-error">
+                                <span class="error" id="correo-nuevo-error"></span>
+                            </div>
+                            <div class="campo">
+                                <label for="clave-correo">Tu contraseña</label>
+                                <input id="clave-correo" name="clave-correo" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="clave-correo-error">
+                                <span class="error" id="clave-correo-error"></span>
+                            </div>
+                            <div class="campo" id="campo-codigo-nuevo" hidden>
+                                <label for="codigo-nuevo">Código que hemos enviado al correo nuevo</label>
+                                <input id="codigo-nuevo" name="codigo-nuevo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="codigo-nuevo-ayuda codigo-nuevo-error">
+                                <span class="ayuda" id="codigo-nuevo-ayuda">Si no lo ves, mira en la carpeta de spam.</span>
+                                <span class="error" id="codigo-nuevo-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton" type="submit" id="boton-correo">Enviar código</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                    <div class="ajuste" id="ajuste-clave">
+                        <h3>Contraseña</h3>
+                        <p class="ajuste-valor" id="valor-clave"><span aria-hidden="true">••••••••</span></p>
+                        <button class="boton-texto" type="button" data-abrir aria-expanded="false" aria-controls="panel-clave">Cambiar<span class="oculto"> contraseña</span></button>
+                        <p class="ajuste-hecho" role="status"></p>
+                        <div class="ajuste-panel" id="panel-clave" hidden>
+                        <form id="formulario-clave" novalidate>
+                            <div class="campo">
+                                <label for="actual">Contraseña actual</label>
+                                <input id="actual" name="actual" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="actual-error">
+                                <span class="error" id="actual-error"></span>
+                            </div>
+                            <div class="campo">
+                                <label for="nueva">Contraseña nueva</label>
+                                <input id="nueva" name="nueva" type="password" autocomplete="new-password" maxlength="72" required aria-describedby="nueva-ayuda nueva-error">
+                                <span class="ayuda" id="nueva-ayuda">Al menos 8 caracteres.</span>
+                                <span class="error" id="nueva-error"></span>
+                            </div>
+                            <div class="campo" id="campo-codigo-correo" hidden>
+                                <label for="codigo-correo">Código que te hemos enviado por correo</label>
+                                <input id="codigo-correo" name="codigo-correo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="codigo-correo-ayuda codigo-correo-error">
+                                <span class="ayuda" id="codigo-correo-ayuda">Si no lo ves, mira en la carpeta de spam.</span>
+                                <span class="error" id="codigo-correo-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton" type="submit" id="boton-clave">Enviar código a mi correo</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                    <div class="ajuste" id="ajuste-verificacion" hidden>
+                        <h3>Código del móvil</h3>
+                        <p class="ajuste-valor" id="valor-verificacion"></p>
+                        <button class="boton-texto" type="button" data-abrir aria-expanded="false" aria-controls="panel-verificacion">Cambiar<span class="oculto"> código del móvil</span></button>
+                        <p class="ajuste-hecho" role="status"></p>
+                        <div class="ajuste-panel" id="panel-verificacion" hidden>
+                        <form id="formulario-crear" novalidate hidden>
+                            <div class="campo">
+                                <label for="clave-crear">Tu contraseña</label>
+                                <input id="clave-crear" name="clave-crear" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="clave-crear-error">
+                                <span class="error" id="clave-crear-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton" type="submit">Continuar</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        <form id="formulario-activar" novalidate hidden>
+                            <p>Abre en tu móvil Google Authenticator u otra aplicación de códigos y escanea este dibujo.</p>
+                            <svg class="qr" id="qr" role="img" aria-label="Código QR para la aplicación del móvil"></svg>
+                            <div>
+                                <p class="suave">Si no puedes escanearlo, escribe esta clave en la aplicación:</p>
+                                <p class="clave-movil" id="clave-movil"></p>
+                            </div>
+                            <div class="campo">
+                                <label for="codigo-activar">Código de 6 cifras que muestra el móvil</label>
+                                <input id="codigo-activar" name="codigo-activar" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required aria-describedby="codigo-activar-error">
+                                <span class="error" id="codigo-activar-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton" type="submit">Activar</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        <form id="formulario-quitar" novalidate hidden>
+                            <div class="campo">
+                                <label for="clave-quitar">Tu contraseña</label>
+                                <input id="clave-quitar" name="clave-quitar" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="clave-quitar-error">
+                                <span class="error" id="clave-quitar-error"></span>
+                            </div>
+                            <div class="campo">
+                                <label for="codigo-quitar">Código de 6 cifras que muestra el móvil</label>
+                                <input id="codigo-quitar" name="codigo-quitar" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required aria-describedby="codigo-quitar-error">
+                                <span class="error" id="codigo-quitar-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton boton-si" type="submit">Quitar el código</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="ajustes-grupo" id="negocio" aria-labelledby="negocio-titulo" hidden>
+                <h2 id="negocio-titulo" tabindex="-1">Mi negocio</h2>
+                <div class="ajustes-filas">
+                    <div class="ajuste">
+                        <h3>Datos del negocio</h3>
+                        <p class="ajuste-valor vacio">El nombre, la dirección, el teléfono y la descripción.</p>
+                        <a class="ajuste-ir" href="panel.html?ver=datos">Abrir<span class="oculto"> datos del negocio</span></a>
+                    </div>
+                    <div class="ajuste">
+                        <h3>Servicios</h3>
+                        <p class="ajuste-valor vacio">Qué ofreces, cuánto dura y qué precio tiene.</p>
+                        <a class="ajuste-ir" href="panel.html?ver=servicios">Abrir<span class="oculto"> servicios</span></a>
+                    </div>
+                    <div class="ajuste">
+                        <h3>Horario y equipo</h3>
+                        <p class="ajuste-valor vacio">Los días que abres y quién atiende.</p>
+                        <a class="ajuste-ir" href="panel.html?ver=horario">Abrir<span class="oculto"> horario y equipo</span></a>
+                    </div>
+                </div>
+            </section>
+            <section class="ajustes-grupo" id="ayuda" aria-labelledby="ayuda-titulo" hidden>
+                <h2 id="ayuda-titulo" tabindex="-1">Ayuda y legal</h2>
+                <div class="ajustes-filas">
+                    <div class="ajuste">
+                        <h3>Contacto</h3>
+                        <p class="ajuste-valor vacio">Escríbenos y te respondemos por correo.</p>
+                        <a class="ajuste-ir" href="contacto.html">Escribir<span class="oculto"> a CitaSencilla</span></a>
+                    </div>
+                    <div class="ajuste">
+                        <h3>Privacidad y cookies</h3>
+                        <p class="ajuste-valor vacio">Qué datos guardamos y para qué.</p>
+                        <a class="ajuste-ir" href="privacidad.html">Leer<span class="oculto"> privacidad y cookies</span></a>
+                    </div>
+                    <div class="ajuste">
+                        <h3>Condiciones</h3>
+                        <p class="ajuste-valor vacio">Las reglas para usar CitaSencilla.</p>
+                        <a class="ajuste-ir" href="condiciones.html">Leer<span class="oculto"> condiciones</span></a>
+                    </div>
+                    <div class="ajuste">
+                        <h3>Aviso legal</h3>
+                        <p class="ajuste-valor vacio">Quién está detrás de la web.</p>
+                        <a class="ajuste-ir" href="aviso-legal.html">Leer<span class="oculto"> aviso legal</span></a>
+                    </div>
+                </div>
+            </section>
+            <section class="ajustes-grupo" id="eliminar" aria-labelledby="eliminar-titulo" hidden>
+                <h2 id="eliminar-titulo" tabindex="-1">Eliminar la cuenta</h2>
+                <div class="ajustes-filas">
+                    <div class="ajuste" id="ajuste-eliminar">
+                        <h3>Tu cuenta</h3>
+                        <p class="ajuste-valor" id="valor-eliminar">Se borran tus datos y se cancelan tus citas pendientes.</p>
+                        <button class="boton-texto boton-peligro" type="button" data-abrir aria-expanded="false" aria-controls="panel-eliminar">Eliminar<span class="oculto"> la cuenta</span></button>
+                        <p class="ajuste-hecho" role="status"></p>
+                        <div class="ajuste-panel" id="panel-eliminar" hidden>
+                        <form id="formulario-eliminar" novalidate>
+                            <p>No se puede deshacer. Si tienes un negocio, escríbenos antes para darlo de baja.</p>
+                            <div class="campo">
+                                <label for="clave-eliminar">Escribe tu contraseña para confirmarlo</label>
+                                <input id="clave-eliminar" name="clave-eliminar" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="clave-eliminar-error">
+                                <span class="error" id="clave-eliminar-error"></span>
+                            </div>
+                            <div class="ajuste-botones">
+                                <button class="boton boton-si" type="submit">Eliminar para siempre</button>
+                                <button class="boton-texto" type="button" data-cerrar>Cancelar</button>
+                            </div>
+                        </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

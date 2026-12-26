@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Crear cuenta | CitaSencilla</title>
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/destinos.js">
+    <link rel="modulepreload" href="../js/forms.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <script type="module" src="../js/register.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<main class="acceso">
+    <section class="acceso-formulario">
+        <a class="marca" href="../index.html"><img src="../assets/img/logo.svg" alt=""><span>CitaSencilla</span></a>
+
+        <div class="acceso-contenido">
+            <h1>Crea tu cuenta</h1>
+            <p class="entrada">Solo la necesitas una vez, para todos los negocios.</p>
+
+            <form class="formulario" id="formulario" novalidate>
+                <p class="aviso" id="aviso" role="alert" hidden></p>
+
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required aria-describedby="nombre-error">
+                    <span class="error" id="nombre-error"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="255" required aria-describedby="email-error">
+                    <span class="error" id="email-error"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="clave">Contraseña</label>
+                    <div class="campo-clave">
+                        <input id="clave" name="clave" type="password" autocomplete="new-password" maxlength="72" required aria-describedby="clave-ayuda clave-error">
+                        <button class="boton-texto" type="button" id="ver-clave" aria-controls="clave">Mostrar</button>
+                    </div>
+                    <span class="ayuda" id="clave-ayuda">Al menos 8 caracteres.</span>
+                    <span class="error" id="clave-error"></span>
+                </div>
+
+                <div class="campo" id="campo-codigo" hidden>
+                    <label for="codigo">Código de verificación</label>
+                    <input id="codigo" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-describedby="codigo-ayuda codigo-error">
+                    <span class="ayuda" id="codigo-ayuda"></span>
+                    <span class="error" id="codigo-error"></span>
+                    <button class="boton-texto" type="button" id="otro-codigo" hidden>Enviar otro código</button>
+                </div>
+
+                <p class="ayuda">Al crear la cuenta aceptas las <a href="condiciones.html" target="_blank">condiciones</a>. Aquí te contamos cómo usamos tus datos: <a href="privacidad.html" target="_blank">privacidad</a>.</p>
+
+                <button class="boton" type="submit" id="enviar">Crear cuenta</button>
+            </form>
+
+            <p class="cambio">¿Ya tienes cuenta? <a id="cambio" href="login.html">Inicia sesión</a></p>
+        </div>
+    </section>
+
+    <aside class="muestra" aria-hidden="true">
+        <p class="muestra-lema">Elige la hora.<br>Ya tienes cita.</p>
+        <div class="muestra-tarjeta">
+            <div class="muestra-servicio"><span>Corte y peinado<small>Peluquería Nuria</small></span><span>22 €<small>45 min</small></span></div>
+            <div class="muestra-dias"><span>lun<b>11</b></span><span class="elegido">mar<b>12</b></span><span>mié<b>13</b></span><span>jue<b>14</b></span><span>vie<b>15</b></span></div>
+            <div class="muestra-horas"><span>9:30</span><span class="elegido">10:30</span><span>11:00</span><span>12:30</span><span>16:00</span><span>17:30</span></div>
+        </div>
+    </aside>
+</main>
+</body>
+</html>

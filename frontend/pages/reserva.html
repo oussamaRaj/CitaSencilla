@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Reservar cita | CitaSencilla</title>
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/calendario.js">
+    <link rel="modulepreload" href="../js/dates.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <script type="module" src="../js/reserva.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<header class="cabecera">
+    <nav aria-label="Principal">
+        <a class="marca" href="negocios.html"><img src="../assets/img/logo.svg" alt=""><span>CitaSencilla</span></a>
+        <a href="negocios.html" aria-current="page">Negocios</a>
+        <a href="citas.html">Mis citas</a>
+        <a class="cuenta" href="cuenta.html">Ajustes</a>
+        <button class="boton-texto" type="button" id="salir">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="contenido">
+    <p id="estado" role="status">Cargando…</p>
+
+    <div class="reserva" id="reserva" hidden>
+        <div class="reserva-pasos">
+            <div>
+                <h1 id="negocio"></h1>
+                <p id="descripcion"></p>
+                <p class="contacto" id="contacto"></p>
+            </div>
+
+            <section class="paso" id="paso-servicio">
+                <h2>Servicio</h2>
+                <div class="servicios" id="servicios"></div>
+            </section>
+
+            <section class="paso" id="paso-profesional" hidden>
+                <h2>Con quién</h2>
+                <div class="opciones" id="profesionales"></div>
+            </section>
+
+            <section class="paso">
+                <h2>Día y hora</h2>
+                <p id="vuelve" hidden></p>
+                <div class="dias" id="dias"></div>
+                <p id="estado-horas" role="status"></p>
+                <div class="horas" id="horas"></div>
+            </section>
+            <p class="denunciar" id="denunciar" hidden><a>Avisar de algo ilegal o falso en esta página</a></p>
+        </div>
+
+        <aside class="resumen" id="resumen">
+            <h2>Tu cita</h2>
+            <div>
+                <p class="resumen-fecha" id="resumen-fecha"></p>
+                <p id="resumen-servicio"></p>
+            </div>
+            <p class="resumen-precio"><span>Pagas en el local</span><span id="resumen-precio"></span></p>
+            <p class="aviso" id="aviso" role="alert" hidden></p>
+            <button class="boton" type="button" id="enviar" disabled>Elige una hora</button>
+        </aside>
+    </div>
+
+    <div class="hecho" id="hecho" hidden>
+        <img src="../assets/img/hecho.svg" alt="">
+        <h1 id="hecho-titulo" tabindex="-1">Cita reservada</h1>
+        <div class="tarjeta">
+            <p class="resumen-fecha" id="hecho-fecha"></p>
+            <p id="hecho-datos"></p>
+            <p id="hecho-espera" hidden>El negocio tiene que confirmarla. Te avisaremos por correo.</p>
+        </div>
+        <div class="opciones" id="hecho-opciones">
+            <a class="boton" href="citas.html">Ver mis citas</a>
+            <span id="hecho-calendario"></span>
+            <a class="boton boton-claro" href="negocios.html">Reservar otra</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

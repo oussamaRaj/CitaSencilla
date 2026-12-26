@@ -1,0 +1,306 @@
+/* Chat de ayuda, en todas las páginas */
+
+.chat-abrir {
+    position: fixed;
+    z-index: 3;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    min-height: 3.25rem;
+    padding: 0 1.375rem;
+    border: 2px solid var(--papel);
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    background: var(--noche);
+    color: var(--papel);
+    font-weight: 700;
+    transition: background-color 0.15s, transform 0.16s var(--llegar);
+    view-transition-name: ayuda;
+}
+
+@media (hover: hover) {
+    .chat-abrir:hover {
+        background: var(--verde-fuerte);
+    }
+}
+
+.chat-abierta .chat-abrir {
+    visibility: hidden;
+}
+
+.chat {
+    position: fixed;
+    z-index: 4;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(24rem, calc(100vw - 2.5rem));
+    height: min(38rem, calc(100dvh - 2.5rem));
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: 0 0 0 1px var(--linea), 0 1.25rem 3.5rem rgb(6 41 31 / 28%);
+    font-size: 1rem;
+    /* Sale del botón de ayuda y vuelve a él, un poco más deprisa */
+    transform-origin: 100% 100%;
+    transition: opacity 0.15s ease, transform 0.15s var(--llegar), display 0.15s allow-discrete;
+}
+
+.chat[hidden] {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+.chat:not([hidden]) {
+    transition-duration: 0.2s;
+}
+
+@starting-style {
+    .chat:not([hidden]) {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+.chat-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--noche);
+    color: var(--papel);
+}
+
+.chat-cabecera b {
+    display: block;
+    font-family: var(--titulos);
+    font-size: 1.375rem;
+    line-height: 1.2;
+}
+
+.chat-cabecera b + span {
+    font-size: 0.9375rem;
+    color: #c5dad2;
+}
+
+.chat-cabecera :focus-visible {
+    outline-color: var(--papel);
+}
+
+.chat-mensajes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem;
+}
+
+.chat-mensajes:focus-visible {
+    outline-offset: -3px;
+}
+
+.chat-mensaje {
+    max-width: 88%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem 1rem 1rem 1rem;
+    background: var(--menta);
+    overflow-wrap: anywhere;
+}
+
+.chat-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.25rem;
+}
+
+.chat-enlaces a {
+    padding-block: 0.5rem;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.chat-lista {
+    margin: 0.625rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chat-lista li {
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--menta-fuerte);
+}
+
+.chat-lista li > * {
+    display: block;
+}
+
+.chat-lista .chat-enlaces {
+    display: flex;
+}
+
+/* Dato corto: en la misma línea que su nombre */
+.chat-lista .chat-junto {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+}
+
+.chat-espera {
+    color: var(--tinta-suave);
+}
+
+.chat-soporte {
+    display: grid;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 1rem;
+    border: 1.5px solid var(--linea);
+    border-radius: 1rem;
+}
+
+.chat-acciones {
+    display: flex;
+    flex: none;
+    gap: 0.25rem;
+}
+
+.chat-acciones .boton-texto {
+    font-size: 0.9375rem;
+}
+
+.chat-mia {
+    align-self: flex-end;
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    background: var(--naranja);
+}
+
+.chat-opciones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.chat-opciones button {
+    min-height: 2.75rem;
+    padding: 0.375rem 1rem;
+    border: 1.5px solid var(--verde);
+    border-radius: 0.875rem;
+    background: none;
+    color: var(--verde);
+    font-weight: 600;
+    text-align: left;
+}
+
+@media (hover: hover) {
+    .chat-opciones button:hover {
+        background: var(--menta);
+    }
+}
+
+.chat-formulario {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem max(0.875rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--linea);
+}
+
+.chat-formulario input {
+    flex: 1;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--borde);
+    border-radius: 0.875rem;
+    background: var(--papel);
+}
+
+.chat-formulario input::placeholder {
+    color: var(--tinta-suave);
+}
+
+.chat-formulario .boton {
+    min-height: 3rem;
+    padding: 0.25rem 1.125rem;
+}
+
+.chat-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* Encima de la barra de secciones del panel */
+@media (max-width: 59.99rem) {
+    body:has(.pestanas) .chat-abrir {
+        right: 0.75rem;
+        bottom: 5rem;
+    }
+}
+
+/* Al reservar, el resumen ya ocupa la parte de abajo: el botón espera al final de la página */
+@media (max-width: 54rem) {
+    body:has(.resumen) .chat-abrir {
+        position: static;
+        display: block;
+        margin: 0 auto 2rem;
+    }
+}
+
+@media (max-width: 34rem) {
+    .chat {
+        inset: auto 0 0;
+        width: 100%;
+        height: min(38rem, 88dvh);
+        border-radius: 1.5rem 1.5rem 0 0;
+    }
+
+    /* En el móvil sube desde abajo, como una hoja */
+    .chat[hidden] {
+        opacity: 1;
+        transform: translateY(100%);
+    }
+
+    .chat {
+        transition: transform 0.22s var(--hoja), display 0.22s allow-discrete;
+    }
+
+    .chat:not([hidden]) {
+        transition-duration: 0.32s;
+    }
+
+    @starting-style {
+        .chat:not([hidden]) {
+            opacity: 1;
+            transform: translateY(100%);
+        }
+    }
+}
+
+/* Al escribir en el móvil no hay sitio de sobra: el botón se aparta */
+@media (max-width: 59.99rem) {
+    body:has(input:not([type="checkbox"]):focus, textarea:focus, select:focus) .chat-abrir {
+        visibility: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .chat-abrir:active {
+        transform: scale(0.95);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chat,
+    .chat[hidden] {
+        transform: none !important;
+    }
+}

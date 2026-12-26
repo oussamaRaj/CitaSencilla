@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Mis citas | CitaSencilla</title>
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/calendario.js">
+    <link rel="modulepreload" href="../js/dates.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <script type="module" src="../js/citas.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<header class="cabecera">
+    <nav aria-label="Principal">
+        <a class="marca" href="negocios.html"><img src="../assets/img/logo.svg" alt=""><span>CitaSencilla</span></a>
+        <a href="negocios.html">Negocios</a>
+        <a href="citas.html" aria-current="page">Mis citas</a>
+        <a class="cuenta" href="cuenta.html">Ajustes</a>
+        <button class="boton-texto" type="button" id="salir">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="contenido contenido-estrecho">
+    <div class="titulo">
+        <h1>Mis citas</h1>
+        <a class="boton" href="negocios.html">Reservar otra cita</a>
+    </div>
+
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+    <p id="estado" role="status">Cargando tus citas…</p>
+    <div id="proxima"></div>
+    <section id="siguientes" hidden>
+        <h2>Más adelante</h2>
+        <ul class="lista-citas"></ul>
+    </section>
+    <section id="anteriores" hidden>
+        <h2>Anteriores</h2>
+        <ul class="lista-citas"></ul>
+        <button class="boton boton-claro" type="button" id="ver-todas" hidden></button>
+    </section>
+</main>
+</body>
+</html>

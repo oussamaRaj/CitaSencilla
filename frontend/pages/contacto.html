@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Contacto | CitaSencilla</title>
+    <meta name="description" content="Escribe a CitaSencilla si tienes un problema con una cita, con tu cuenta o con tu negocio.">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/legal.css">
+    <link rel="stylesheet" href="../css/contacto.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/forms.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <script type="module" src="../js/contacto.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<header class="legal-cabecera contacto-cabecera">
+    <div>
+        <a class="marca" href="../index.html"><img src="../assets/img/logo.svg" alt=""><span>CitaSencilla</span></a>
+        <nav aria-label="Principal">
+            <a id="entrar" href="login.html">Iniciar sesión</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contacto">
+    <div class="contacto-ayuda">
+        <h1>Contacto</h1>
+        <p>Cuéntanos qué necesitas y te respondemos por correo.</p>
+
+        <h2>Quizá lo resuelvas antes</h2>
+        <ul>
+            <li><a href="citas.html">Cambiar o cancelar una cita</a></li>
+            <li><a href="recuperar.html">He olvidado mi contraseña</a></li>
+            <li><a href="cuenta.html">Cambiar mis datos</a></li>
+            <li><a href="alta.html">Dar de alta mi negocio</a></li>
+        </ul>
+        <p class="contacto-nota">Si llegas tarde o tienes una duda sobre un servicio, llama al negocio. Su teléfono está en su página.</p>
+    </div>
+
+    <form class="contacto-formulario" id="formulario" novalidate>
+        <p class="aviso" id="aviso" role="alert" hidden></p>
+        <p id="responder" hidden></p>
+        <div class="campo" id="campo-nombre">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="nombre-error">
+            <span class="error" id="nombre-error"></span>
+        </div>
+        <div class="campo" id="campo-email">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="255" required aria-describedby="email-error">
+            <span class="error" id="email-error"></span>
+        </div>
+        <div class="campo">
+            <label for="asunto">¿Sobre qué es?</label>
+            <select id="asunto" name="asunto" required aria-describedby="asunto-error">
+                <option value="">Elige uno</option>
+                <option value="cita">Una cita</option>
+                <option value="cuenta">Mi cuenta</option>
+                <option value="negocio">Mi negocio</option>
+                <option value="datos">Mis datos y mi privacidad</option>
+                <option value="denuncia">Algo ilegal o falso</option>
+                <option value="otro">Otra cosa</option>
+            </select>
+            <span class="error" id="asunto-error"></span>
+        </div>
+        <div class="campo" id="campo-donde" hidden>
+            <label for="donde">¿En qué negocio o página está?</label>
+            <input id="donde" name="donde" type="text" autocomplete="off" maxlength="60" aria-describedby="donde-error">
+            <span class="error" id="donde-error"></span>
+        </div>
+        <div class="campo">
+            <label for="mensaje" id="mensaje-titulo">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="6" maxlength="2000" required aria-describedby="mensaje-ayuda mensaje-error"></textarea>
+            <span class="ayuda" id="mensaje-ayuda">Si es sobre una cita, dinos el negocio y el día. No pongas nunca tu contraseña.</span>
+            <span class="error" id="mensaje-error"></span>
+        </div>
+        <div id="campo-verdad" hidden>
+            <label class="casilla"><input id="verdad" name="verdad" type="checkbox" aria-describedby="verdad-error"> Lo que cuento es verdad hasta donde yo sé.</label>
+            <span class="error" id="verdad-error"></span>
+        </div>
+        <button class="boton" type="submit" id="enviar">Enviar mensaje</button>
+        <p class="contacto-nota">Usamos tus datos solo para responderte. Más en <a href="privacidad.html">privacidad</a>.</p>
+    </form>
+
+    <div class="contacto-formulario" id="hecho" hidden>
+        <h2 id="hecho-titulo" tabindex="-1">Mensaje enviado</h2>
+        <p id="hecho-texto"></p>
+        <button class="boton boton-claro" type="button" id="otro">Escribir otro mensaje</button>
+    </div>
+</main>
+</body>
+</html>

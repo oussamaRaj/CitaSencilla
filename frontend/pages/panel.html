@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#06291f">
+    <title>Mi negocio | CitaSencilla</title>
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/dates.js">
+    <link rel="modulepreload" href="../js/forms.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <link rel="modulepreload" href="../js/panel-cita.js">
+    <link rel="modulepreload" href="../js/panel-clientes.js">
+    <link rel="modulepreload" href="../js/panel-datos.js">
+    <link rel="modulepreload" href="../js/filas.js">
+    <link rel="modulepreload" href="../js/panel-horario.js">
+    <link rel="modulepreload" href="../js/panel-servicios.js">
+    <script type="module" src="../js/panel.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<header class="cabecera cabecera-panel">
+    <nav aria-label="Panel">
+        <a class="marca" href="negocios.html"><img src="../assets/img/logo-claro.svg" alt="CitaSencilla"><span id="nombre-negocio">Mi negocio</span></a>
+        <div class="pestanas" id="pestanas" hidden>
+            <button type="button" data-vista="agenda" aria-pressed="true"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#agenda"/></svg>Agenda</button>
+            <button type="button" data-vista="clientes" aria-pressed="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#clientes"/></svg>Clientes</button>
+            <button type="button" data-vista="servicios" aria-pressed="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#servicios"/></svg>Servicios</button>
+            <button type="button" data-vista="horario" aria-pressed="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#horario"/></svg>Horario</button>
+            <button type="button" data-vista="datos" aria-pressed="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#negocio"/></svg>Negocio</button>
+            <button type="button" data-vista="suscripcion" aria-pressed="false" hidden><svg aria-hidden="true"><use href="../assets/img/iconos.svg#suscripcion"/></svg>Suscripción</button>
+        </div>
+        <a class="cuenta" href="cuenta.html">Ajustes</a>
+        <button class="boton-texto" type="button" id="salir">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="contenido">
+    <p class="aviso aviso-info" id="como-admin" hidden>Estás en este panel como administrador. Lo que cambies se guarda de verdad y queda en el registro. <a id="volver-admin" href="admin.html">Volver a Administración</a></p>
+    <div class="aviso" id="suspendido" hidden>
+        <p><b>Hemos suspendido tu negocio.</b> No aparece en CitaSencilla ni recibe reservas nuevas. Las citas que ya tienes siguen en pie.</p>
+        <p id="suspendido-motivo"></p>
+        <p>Si crees que es un error o ya lo has arreglado, <a href="contacto.html?asunto=negocio">escríbenos</a>.</p>
+    </div>
+    <p id="estado" role="status">Cargando…</p>
+    <div class="opciones" id="mis-negocios" role="group" aria-label="Negocio" hidden></div>
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+
+    <div class="vista" id="agenda" hidden>
+        <div class="titulo">
+            <div>
+                <h1 id="agenda-dia"></h1>
+                <p class="suave" id="agenda-resumen"></p>
+            </div>
+            <div class="semana" role="group" aria-label="Día">
+                <button class="opcion" type="button" id="semana-anterior" aria-label="Semana anterior">‹</button>
+                <div class="dias" id="dias"></div>
+                <button class="opcion" type="button" id="semana-siguiente" aria-label="Semana siguiente">›</button>
+            </div>
+        </div>
+        <button class="boton nueva-cita" type="button" id="nueva-cita">Añadir cita</button>
+        <form class="formulario-servicio" id="formulario-cita" novalidate hidden>
+            <div>
+                <h2 id="cita-titulo"></h2>
+                <p class="suave" id="cita-ayuda"></p>
+            </div>
+            <div class="dos-campos" id="cita-persona">
+                <div class="campo">
+                    <label for="cita-cliente">Nombre del cliente</label>
+                    <input id="cita-cliente" name="cliente" type="text" maxlength="80" autocomplete="off" list="cita-conocidos" required aria-describedby="cita-cliente-error">
+                    <datalist id="cita-conocidos"></datalist>
+                    <span class="error" id="cita-cliente-error"></span>
+                </div>
+                <div class="campo">
+                    <label for="cita-telefono">Teléfono (opcional)</label>
+                    <input id="cita-telefono" name="telefono" type="tel" maxlength="30" autocomplete="off" aria-describedby="cita-telefono-error">
+                    <span class="error" id="cita-telefono-error"></span>
+                </div>
+            </div>
+            <div class="dos-campos" id="cita-que">
+                <div class="campo">
+                    <label for="cita-servicio">Servicio</label>
+                    <select id="cita-servicio" name="servicio" aria-describedby="cita-servicio-error"></select>
+                    <span class="error" id="cita-servicio-error"></span>
+                </div>
+                <div class="campo" id="cita-con">
+                    <label for="cita-profesional">Con quién</label>
+                    <select id="cita-profesional" name="profesional"></select>
+                </div>
+            </div>
+            <div class="campo cita-dia">
+                <label for="cita-fecha">Día</label>
+                <input id="cita-fecha" name="fecha" type="date" required aria-describedby="cita-fecha-error">
+                <span class="error" id="cita-fecha-error"></span>
+            </div>
+            <div>
+                <p id="cita-estado" role="status"></p>
+                <div class="horas-grupo cita-horas" id="cita-horas" role="group" aria-label="Hora" tabindex="-1"></div>
+                <span class="error" id="cita-horas-error" role="alert"></span>
+            </div>
+            <div class="opciones">
+                <button class="boton" type="submit" id="cita-guardar">Guardar cita</button>
+                <button class="boton boton-claro" type="button" id="cita-cerrar">Volver sin guardar</button>
+            </div>
+        </form>
+        <div class="panel-agenda">
+            <section aria-label="Citas del día">
+                <ul class="agenda-lista" id="citas"></ul>
+            </section>
+            <aside>
+                <h2>Por confirmar</h2>
+                <ul class="por-confirmar" id="por-confirmar"></ul>
+            </aside>
+        </div>
+    </div>
+
+    <div class="vista" id="clientes" hidden>
+        <div class="titulo">
+            <h1>Clientes</h1>
+            <div class="campo buscador">
+                <label for="buscar-cliente">Nombre o teléfono</label>
+                <input id="buscar-cliente" type="search" autocomplete="off">
+            </div>
+        </div>
+        <p class="suave" id="estado-clientes" role="status"></p>
+        <ul class="lista-citas" id="lista-clientes"></ul>
+    </div>
+
+    <div class="vista" id="servicios" hidden>
+        <div class="titulo">
+            <h1>Servicios</h1>
+            <button class="boton" type="button" id="nuevo-servicio">Añadir servicio</button>
+        </div>
+        <form class="formulario-servicio" id="formulario" novalidate hidden>
+            <h2 id="titulo-formulario"></h2>
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="off" required aria-describedby="nombre-error">
+                <span class="error" id="nombre-error"></span>
+            </div>
+            <div class="campo">
+                <label for="descripcion">Qué incluye (opcional)</label>
+                <input id="descripcion" name="descripcion" type="text" maxlength="255" autocomplete="off" aria-describedby="descripcion-ayuda descripcion-error">
+                <span class="ayuda" id="descripcion-ayuda">Lo ven tus clientes al reservar.</span>
+                <span class="error" id="descripcion-error"></span>
+            </div>
+            <div class="dos-campos">
+                <div class="campo">
+                    <label for="duracion">Duración en minutos</label>
+                    <input id="duracion" name="duracion" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="duracion-error">
+                    <span class="error" id="duracion-error"></span>
+                </div>
+                <div class="campo">
+                    <label for="precio">Precio en euros</label>
+                    <input id="precio" name="precio" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="precio-error">
+                    <span class="error" id="precio-error"></span>
+                </div>
+            </div>
+            <div class="opciones">
+                <button class="boton" type="submit" id="enviar">Guardar servicio</button>
+                <button class="boton boton-claro" type="button" id="cerrar-formulario">Volver sin guardar</button>
+                <button class="boton boton-claro boton-peligro" type="button" id="eliminar-servicio">Dejar de ofrecerlo</button>
+            </div>
+            <p class="ayuda" id="quitar-ayuda" role="status" hidden>No se podrá reservar más. Las citas que ya tiene siguen en pie.</p>
+        </form>
+        <div class="servicios" id="lista-servicios"></div>
+    </div>
+
+    <div class="vista" id="horario" hidden>
+        <div>
+            <h1>Horario</h1>
+            <p class="suave">Marca los días que abres. Tus clientes solo pueden reservar dentro de estas horas. Las citas que ya tienes no cambian.</p>
+        </div>
+        <div id="lista-horario"></div>
+        <div class="barra-guardar" id="barra-horario" hidden>
+            <p id="cambios-horario" role="status"></p>
+            <button class="boton" type="button" id="guardar-horario">Guardar horario</button>
+            <button class="boton-texto" type="button" id="deshacer-horario">Deshacer</button>
+        </div>
+
+        <section class="bloque" id="cierres">
+            <div>
+                <h2>Días cerrados</h2>
+                <p class="suave">Vacaciones, festivos o un día suelto. Nadie podrá reservar esas fechas.</p>
+            </div>
+            <ul class="lista-citas" id="lista-cierres"></ul>
+            <p class="suave" id="sin-cierres">No tienes ningún cierre apuntado.</p>
+            <form id="formulario-cierre" novalidate>
+                <div class="dos-campos">
+                    <div class="campo">
+                        <label for="cierre-desde">Primer día</label>
+                        <input id="cierre-desde" name="desde" type="date" required aria-describedby="cierre-desde-error">
+                        <span class="error" id="cierre-desde-error"></span>
+                    </div>
+                    <div class="campo">
+                        <label for="cierre-hasta">Último día (opcional)</label>
+                        <input id="cierre-hasta" name="hasta" type="date" aria-describedby="cierre-hasta-error">
+                        <span class="error" id="cierre-hasta-error"></span>
+                    </div>
+                </div>
+                <button class="boton boton-claro" type="submit">Cerrar esos días</button>
+            </form>
+        </section>
+
+        <section class="bloque" id="equipo">
+            <div>
+                <h2>Equipo</h2>
+                <p class="suave" id="equipo-ayuda"></p>
+            </div>
+            <ul class="lista-citas" id="lista-equipo"></ul>
+            <form id="formulario-equipo" novalidate>
+                <div class="campo">
+                    <label for="persona">Nombre del profesional</label>
+                    <input id="persona" name="persona" type="text" maxlength="100" autocomplete="off" required aria-describedby="persona-error">
+                    <span class="error" id="persona-error"></span>
+                </div>
+                <button class="boton boton-claro" type="submit">Añadir al equipo</button>
+            </form>
+        </section>
+    </div>
+
+    <div class="vista" id="datos" hidden>
+        <div class="titulo">
+            <div>
+                <h1>Datos del negocio</h1>
+                <p class="suave">Es lo que ven tus clientes al buscarte y al reservar.</p>
+            </div>
+            <a class="boton boton-claro" id="ver-pagina" href="negocios.html">Ver mi página</a>
+        </div>
+        <section class="tarjeta datos-negocio" id="lista-datos" aria-label="Datos del negocio"></section>
+    </div>
+
+    <div class="vista" id="suscripcion" hidden>
+        <h1>Suscripción</h1>
+        <section class="tarjeta plan">
+            <h2 id="plan-titulo"></h2>
+            <p id="plan-detalle"></p>
+            <p class="plan-precio" id="plan-precio"></p>
+            <button class="boton" type="button" id="plan-boton"></button>
+            <p class="suave" id="plan-nota"></p>
+        </section>
+        <p class="suave">Incluye reservas, clientes, servicios y profesionales sin límite. Tus clientes te pagan a ti, en tu local.</p>
+    </div>
+</main>
+</body>
+</html>

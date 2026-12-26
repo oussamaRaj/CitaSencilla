@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#00664f">
+    <title>CitaSencilla: reserva tu cita sin llamar</title>
+    <meta name="description" content="Reserva en peluquerías, barberías, centros de estética y más. Mira las horas libres y elige la tuya, sin llamar.">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="modulepreload" href="js/session.js">
+    <link rel="modulepreload" href="js/page.js">
+    <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/chat.js"></script>
+</head>
+<body>
+<div class="portada">
+    <header class="ancho portada-cabecera">
+        <a class="marca" href="index.html"><img src="assets/img/logo-claro.svg" alt=""><span>CitaSencilla</span></a>
+        <nav aria-label="Principal">
+            <a class="solo-ancho" href="#negocios">Para negocios</a>
+            <a class="boton boton-borde" id="entrar" href="pages/login.html">Iniciar sesión</a>
+        </nav>
+    </header>
+
+    <div class="ancho portada-texto">
+        <h1>Tu cita, a la hora que tú quieras</h1>
+        <p>Peluquerías, barberías, estética y más. Mira las horas libres y reserva sin llamar.</p>
+        <div class="botones">
+            <a class="boton boton-grande boton-naranja" href="pages/register.html" data-destino="negocios">Reservar una cita</a>
+            <a class="boton boton-grande boton-borde" href="#negocios">Tengo un negocio</a>
+        </div>
+    </div>
+
+    <svg role="img" aria-label="Una calle con una barbería, una peluquería, un estudio de uñas y un gimnasio" viewBox="0 0 1280 330" preserveAspectRatio="xMidYMax slice" class="calle">
+        <g class="tienda">
+        <rect x="20" y="40" width="300" height="290" fill="#ffffff"></rect>
+        <rect x="60" y="66" width="60" height="56" rx="4" fill="#cce5db"></rect><rect x="140" y="66" width="60" height="56" rx="4" fill="#cce5db"></rect><rect x="220" y="66" width="60" height="56" rx="4" fill="#cce5db"></rect>
+        <g class="letrero"><path d="M20 150h300v30a25 25 0 0 1-50 0 25 25 0 0 1-50 0 25 25 0 0 1-50 0 25 25 0 0 1-50 0 25 25 0 0 1-50 0 25 25 0 0 1-50 0z" fill="#ff9a52"></path>
+        <path d="M70 150h50v30a25 25 0 0 1-50 0zM170 150h50v30a25 25 0 0 1-50 0zM270 150h50v30a25 25 0 0 1-50 0z" fill="#10211c"></path></g>
+        <rect x="44" y="222" width="150" height="84" rx="4" fill="#10211c"></rect><g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"><circle cx="98" cy="250" r="9"></circle><circle cx="98" cy="280" r="9"></circle><path d="M106 255l38 26M106 275l38-26"></path></g>
+        <rect x="216" y="216" width="80" height="114" fill="#00664f"></rect><rect x="228" y="228" width="56" height="60" rx="3" fill="#cce5db"></rect>
+        <g><clipPath id="poste"><rect x="332" y="150" width="22" height="92" rx="11"></rect></clipPath><rect x="332" y="150" width="22" height="92" rx="11" fill="#ffffff"></rect><g clip-path="url(#poste)"><path class="rayas" d="M332 150l22-14v14l-22 14zM332 178l22-14v14l-22 14zM332 206l22-14v14l-22 14zM332 234l22-14v14l-22 14zM332 262l22-14v14l-22 14z" fill="#ff9a52"></path></g></g>
+        </g>
+        <g class="tienda">
+        <rect x="376" y="96" width="270" height="234" fill="#ff9a52"></rect>
+        <g class="letrero"><rect x="376" y="96" width="270" height="42" fill="#10211c"></rect><circle cx="511" cy="117" r="9" fill="#ff9a52"></circle></g>
+        <rect x="400" y="164" width="146" height="142" rx="73" fill="#ffffff"></rect><path d="M446 306v-62a27 27 0 0 1 54 0v62" fill="#00664f"></path><circle cx="473" cy="226" r="20" fill="#f7cfa9"></circle><path d="M449 230c0-38 48-38 48 0-6-12-14-16-24-16s-18 4-24 16z" fill="#10211c"></path>
+        <rect x="566" y="176" width="60" height="154" fill="#10211c"></rect><circle cx="614" cy="256" r="4" fill="#ff9a52"></circle>
+        </g>
+        <g class="tienda">
+        <rect x="670" y="20" width="250" height="310" fill="#cce5db"></rect>
+        <g fill="#ffffff"><path d="M698 116V72a22 22 0 0 1 44 0v44zM773 116V72a22 22 0 0 1 44 0v44zM848 116V72a22 22 0 0 1 44 0v44z"></path></g>
+        <rect class="letrero" x="670" y="140" width="250" height="34" fill="#ff9a52"></rect>
+        <rect x="694" y="196" width="124" height="110" rx="4" fill="#ffffff"></rect><g fill="#00664f"><path d="M722 236h22v52h-22zM727 214h12v20h-12z"></path></g><g fill="#ff9a52"><path d="M764 246h22v42h-22zM769 224h12v20h-12z"></path></g>
+        <rect x="838" y="196" width="60" height="134" fill="#00664f"></rect><circle cx="850" cy="264" r="4" fill="#ffffff"></circle>
+        </g>
+        <g class="tienda">
+        <rect x="944" y="76" width="316" height="254" fill="#10211c"></rect>
+        <path class="letrero" d="M1010 122h184M1022 100v44M1040 92v60M1164 92v60M1182 100v44" stroke="#ff9a52" stroke-width="9" stroke-linecap="round" fill="none"></path>
+        <rect x="968" y="178" width="180" height="128" rx="4" fill="#ffffff"></rect><path d="M968 306l70-128h40l-70 128z" fill="#cce5db"></path>
+        <rect x="1168" y="190" width="72" height="140" fill="#ff9a52"></rect><circle cx="1180" cy="262" r="4" fill="#10211c"></circle>
+        </g>
+        </svg>
+</div>
+
+<main>
+    <section class="ancho seccion">
+        <h2>¿Qué necesitas?</h2>
+        <ul class="tipos">
+            <li><a href="pages/register.html" data-destino="negocios" data-tipo="HAIR_SALON"><svg aria-hidden="true"><use href="assets/img/iconos.svg#HAIR_SALON"/></svg>Peluquería</a></li>
+            <li><a href="pages/register.html" data-destino="negocios" data-tipo="BARBERSHOP"><svg aria-hidden="true"><use href="assets/img/iconos.svg#BARBERSHOP"/></svg>Barbería</a></li>
+            <li><a href="pages/register.html" data-destino="negocios" data-tipo="BEAUTY"><svg aria-hidden="true"><use href="assets/img/iconos.svg#BEAUTY"/></svg>Estética y uñas</a></li>
+            <li><a href="pages/register.html" data-destino="negocios" data-tipo="WELLNESS"><svg aria-hidden="true"><use href="assets/img/iconos.svg#WELLNESS"/></svg>Masajes y bienestar</a></li>
+            <li><a href="pages/register.html" data-destino="negocios" data-tipo="PERSONAL_TRAINING"><svg aria-hidden="true"><use href="assets/img/iconos.svg#PERSONAL_TRAINING"/></svg>Entrenamiento personal</a></li>
+            <li><a href="pages/register.html" data-destino="negocios" data-tipo="OTHER"><svg aria-hidden="true"><use href="assets/img/iconos.svg#OTHER"/></svg>Otros</a></li>
+        </ul>
+    </section>
+
+    <section class="ancho seccion como">
+        <h2>Tres toques y tienes cita</h2>
+        <ol class="pasos">
+            <li>
+                <div class="escena" aria-hidden="true"><span>Barbería El Puente</span><span class="elegido">Peluquería Nuria</span><span>Estudio Lima</span></div>
+                <div>
+                    <h3>Elige el sitio</h3>
+                    <p>Busca por nombre o por tipo de negocio y mira sus servicios y precios.</p>
+                </div>
+            </li>
+            <li>
+                <div class="escena escena-horas" aria-hidden="true"><span>9:30</span><span class="elegido">10:30</span><span>11:00</span><span>12:30</span><span>16:00</span><span>17:30</span></div>
+                <div>
+                    <h3>Escoge la hora</h3>
+                    <p>Solo ves horas libres de verdad. La que elijas queda guardada para ti.</p>
+                </div>
+            </li>
+            <li>
+                <div class="escena escena-cita" aria-hidden="true"><span class="elegido"><b>Martes 12, 10:30</b>Corte y peinado<br>Peluquería Nuria</span></div>
+                <div>
+                    <h3>Ve a tu cita</h3>
+                    <p>La tienes siempre en «Mis citas». Si te surge algo, la cambias o la cancelas desde ahí.</p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section class="para-negocios" id="negocios">
+        <div class="ancho seccion">
+            <div class="para-negocios-texto">
+                <h2>Tu negocio recibe reservas aunque esté cerrado</h2>
+                <p>Publica tus servicios, precios y horario. Tus clientes reservan solos y tú atiendes sin parar a coger el teléfono.</p>
+                <ul class="ventajas">
+                    <li>Nunca dos clientes a la misma hora</li>
+                    <li>Solo tú ves tu agenda y tus clientes</li>
+                    <li>Funciona en el móvil y en el ordenador</li>
+                </ul>
+            </div>
+            <div class="agenda" aria-hidden="true">
+                <div class="agenda-titulo"><b>Martes 12</b><span>Peluquería Nuria</span></div>
+                <span class="agenda-hora">9:00</span><div class="agenda-cita"><b>Color completo</b>Carmen</div>
+                <span class="agenda-hora">10:30</span><div class="agenda-cita agenda-nueva"><b>Corte y peinado</b>Lucía, acaba de reservar</div>
+                <span class="agenda-hora">11:15</span><div class="agenda-cita agenda-libre">Libre</div>
+                <span class="agenda-hora">12:00</span><div class="agenda-cita"><b>Corte</b>Andrés</div>
+            </div>
+            <div class="tarifa">
+                <p><b>Gratis</b> para tu negocio, sin tarjeta y sin límite de citas</p>
+                <a class="boton boton-grande boton-naranja" href="pages/register.html?ir=alta" data-destino="alta">Dar de alta mi negocio</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="ancho seccion dudas">
+        <h2>Antes de empezar</h2>
+        <div>
+            <details open><summary>¿Reservar cuesta algo?</summary><p>No. Solo pagas el servicio, en el propio negocio y el día de tu cita.</p></details>
+            <details><summary>¿Puedo cancelar o cambiar la hora?</summary><p>Sí, desde «Mis citas». La hora queda libre para otra persona.</p></details>
+            <details><summary>¿Necesito una cuenta para cada negocio?</summary><p>No. Con una sola cuenta reservas en todos.</p></details>
+            <details><summary>¿Cuánto paga un negocio?</summary><p>Nada. CitaSencilla es gratis, con profesionales, servicios y citas sin límite, y no pedimos tarjeta. Si algún día tiene un precio, te avisaremos al menos 30 días antes y tú decides si sigues.</p></details>
+        </div>
+    </section>
+</main>
+
+<footer class="pie">
+    <div class="ancho">
+        <a class="marca" href="index.html"><img src="assets/img/logo-claro.svg" alt=""><span>CitaSencilla</span></a>
+        <nav aria-label="Pie">
+            <a href="pages/register.html" data-destino="negocios">Reservar una cita</a>
+            <a href="pages/register.html?ir=alta" data-destino="alta">Dar de alta mi negocio</a>
+            <a href="pages/contacto.html">Contacto</a>
+            <a href="pages/aviso-legal.html">Aviso legal</a>
+            <a href="pages/privacidad.html">Privacidad y cookies</a>
+            <a href="pages/condiciones.html">Condiciones</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

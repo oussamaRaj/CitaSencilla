@@ -1,0 +1,332 @@
+/* Estilos comunes a todas las páginas */
+
+@font-face {
+    font-family: "Funnel Display";
+    src: url("../assets/fonts/funnel-display.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Funnel Sans";
+    src: url("../assets/fonts/funnel-sans.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+}
+
+/* Las casillas del logo son las horas: verde claro, libre; naranja, la tuya. */
+:root {
+    --verde: #00664f;
+    --verde-fuerte: #004d3b;
+    --noche: #06291f;
+    --naranja: #ff9a52;
+    --naranja-claro: #ffe6d3;
+    --tinta: #10211c;
+    --tinta-suave: #4b5d57;
+    --menta: #eaf4f0;
+    --menta-fuerte: #cce5db;
+    --fondo: #f3f8f6;
+    --linea: #dae5e1;
+    --borde: #7f918b;
+    --titulos: "Funnel Display", system-ui, sans-serif;
+    --papel: #ffffff;
+    --error: #a02318;
+
+    /* Movimiento: entra deprisa y frena al llegar */
+    --llegar: cubic-bezier(0.23, 1, 0.32, 1);
+    --mover: cubic-bezier(0.77, 0, 0.175, 1);
+    --hoja: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    accent-color: var(--verde);
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--naranja);
+    color: var(--tinta);
+}
+
+body {
+    margin: 0;
+    font-family: "Funnel Sans", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--tinta);
+    background: var(--papel);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--titulos);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+}
+
+h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button,
+a {
+    touch-action: manipulation;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--titulos);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--verde);
+    text-decoration: none;
+}
+
+.marca img {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid var(--verde);
+    border-radius: 0.875rem;
+    background: var(--verde);
+    color: var(--papel);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.16s var(--llegar);
+}
+
+@media (hover: hover) {
+    .boton:hover {
+        border-color: var(--verde-fuerte);
+        background: var(--verde-fuerte);
+    }
+}
+
+.boton:disabled {
+    border-color: var(--linea);
+    background: var(--linea);
+    color: var(--tinta-suave);
+    cursor: default;
+}
+
+.boton-claro {
+    border-color: var(--borde);
+    background: var(--papel);
+    color: var(--tinta);
+}
+
+@media (hover: hover) {
+    .boton-claro:hover {
+        border-color: var(--tinta);
+        background: var(--menta);
+    }
+}
+
+.boton-peligro {
+    color: var(--error);
+}
+
+.boton-texto {
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border: 0;
+    background: none;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.campo {
+    display: grid;
+    gap: 0.375rem;
+}
+
+.campo label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.625rem 1rem;
+    border: 1.5px solid var(--borde);
+    border-radius: 0.875rem;
+    background: var(--papel);
+}
+
+.campo [aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.ayuda {
+    font-size: 0.9375rem;
+    color: var(--tinta-suave);
+}
+
+.error {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--error);
+}
+
+.error:empty {
+    display: none;
+}
+
+/* El error ya explica la norma: no se repite la ayuda */
+.ayuda:has(+ .error:not(:empty)) {
+    display: none;
+}
+
+.aviso {
+    padding: 0.875rem 1.125rem;
+    border-radius: 0.875rem;
+    background: #fbe9e7;
+    color: #7a1a14;
+}
+
+.aviso-info {
+    background: var(--menta);
+    color: var(--tinta);
+}
+
+/* Movimiento */
+
+/* Al cambiar de página, la cabecera se queda en su sitio y solo cambia el contenido.
+   Lo activa la regla @view-transition de cada página: aquí llegaría tarde. Su huella está en SecurityConfig */
+
+/* Se puede seguir pulsando mientras dura */
+::view-transition {
+    pointer-events: none;
+}
+
+/* La página nueva aparece encima de la anterior: así no se ve un parpadeo blanco */
+::view-transition-old(root) {
+    animation: none;
+}
+
+::view-transition-new(root) {
+    animation: aparecer 0.2s ease both;
+    mix-blend-mode: normal;
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.28s;
+    animation-timing-function: var(--llegar);
+}
+
+/* Al salir, la persiana que ha bajado en la página anterior se levanta y deja ver la portada */
+::view-transition-old(persiana) {
+    animation: subir 0.5s var(--mover) both;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+}
+
+/* «Cargando…» solo se ve si de verdad tarda */
+#estado {
+    animation: aparecer 0.2s 0.35s both;
+}
+
+.aviso {
+    transition: opacity 0.2s ease, transform 0.2s var(--llegar);
+}
+
+@starting-style {
+    .aviso {
+        opacity: 0;
+        transform: translateY(-0.375rem);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .boton:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+}
+
+/* Con menos movimiento, las cosas aparecen pero no se desplazan */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*) {
+        animation: none;
+    }
+
+    ::view-transition-old(persiana) {
+        animation: aparecer 0.2s ease reverse both;
+    }
+
+    .aviso {
+        transform: none;
+    }
+}

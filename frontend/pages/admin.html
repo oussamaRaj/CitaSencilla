@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#06291f">
+    <title>Administración | CitaSencilla</title>
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/admin-citas.js">
+    <link rel="modulepreload" href="../js/admin-comun.js">
+    <link rel="modulepreload" href="../js/forms.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <link rel="modulepreload" href="../js/dates.js">
+    <link rel="modulepreload" href="../js/admin-negocios.js">
+    <link rel="modulepreload" href="../js/filas.js">
+    <link rel="modulepreload" href="../js/admin-mensajes.js">
+    <link rel="modulepreload" href="../js/admin-usuarios.js">
+    <script type="module" src="../js/admin.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<header class="cabecera cabecera-panel">
+    <nav aria-label="Administración">
+        <a class="marca" href="negocios.html"><img src="../assets/img/logo-claro.svg" alt=""><span>CitaSencilla</span></a>
+        <div class="pestanas" id="pestanas">
+            <a href="#inicio" aria-current="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#inicio"/></svg>Inicio</a>
+            <a href="#negocios" aria-current="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#negocio"/></svg>Negocios</a>
+            <a href="#usuarios" aria-current="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#clientes"/></svg>Usuarios</a>
+            <a href="#citas" aria-current="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#agenda"/></svg>Citas</a>
+            <a href="#mensajes" aria-current="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#mensajes"/></svg>Mensajes<span class="pendientes" id="mensajes-pendientes" aria-hidden="true" hidden></span><span class="oculto" id="mensajes-leido"></span></a>
+            <a href="#registro" aria-current="false"><svg aria-hidden="true"><use href="../assets/img/iconos.svg#servicios"/></svg>Registro</a>
+        </div>
+        <a class="cuenta" href="cuenta.html">Ajustes</a>
+        <button class="boton-texto" type="button" id="salir">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="contenido">
+    <p class="aviso aviso-info" id="proteger" hidden>Desde aquí se puede cambiar todo, y tu cuenta solo está protegida con la contraseña. <a href="cuenta.html#acceso">Activa el código del móvil</a></p>
+    <p class="aviso" id="aviso" role="alert" hidden></p>
+    <p id="estado" role="status">Cargando…</p>
+
+    <div class="vista" id="inicio" hidden>
+        <h1>Administración</h1>
+        <ul class="cifras" id="cifras"></ul>
+        <section>
+            <h2>Necesita atención</h2>
+            <p class="suave" id="sin-problemas" hidden>Todo en orden: no hay nada pendiente.</p>
+            <ul class="lista-admin" id="problemas"></ul>
+        </section>
+    </div>
+
+    <div class="vista" id="negocios" hidden>
+        <div class="titulo">
+            <h1>Negocios</h1>
+            <div class="campo buscador">
+                <label for="buscar-negocio">Negocio, dueño, correo o ciudad</label>
+                <input id="buscar-negocio" type="search" autocomplete="off">
+            </div>
+        </div>
+        <div class="opciones" id="filtros" role="group" aria-label="Estado del negocio"></div>
+        <p id="sin-negocios" role="status" hidden></p>
+        <ul class="lista-admin" id="lista-negocios"></ul>
+    </div>
+
+    <div class="vista" id="usuarios" hidden>
+        <div class="titulo">
+            <h1>Usuarios</h1>
+            <div class="campo buscador">
+                <label for="buscar-usuario">Nombre, correo o teléfono</label>
+                <input id="buscar-usuario" type="search" autocomplete="off">
+            </div>
+        </div>
+        <p class="suave" id="ayuda-usuarios" role="status"></p>
+        <ul class="lista-admin" id="lista-usuarios"></ul>
+    </div>
+
+    <div class="vista" id="citas" hidden>
+        <div class="titulo">
+            <h1 id="titulo-citas"></h1>
+            <div class="elegir-dia">
+                <button class="opcion" type="button" id="dia-anterior" aria-label="Día anterior">‹</button>
+                <input id="dia-citas" type="date" aria-label="Día">
+                <button class="opcion" type="button" id="dia-siguiente" aria-label="Día siguiente">›</button>
+            </div>
+        </div>
+        <p class="suave" id="sin-citas" hidden>No hay citas este día.</p>
+        <ul class="agenda-lista" id="lista-citas-dia"></ul>
+    </div>
+
+    <div class="vista" id="mensajes" hidden>
+        <div>
+            <h1>Mensajes</h1>
+            <p class="suave">Lo que escriben desde Contacto y desde el chat. Responde desde aquí: le llega por correo.</p>
+        </div>
+        <div class="opciones" id="filtros-mensajes" role="group" aria-label="Estado del mensaje">
+            <button class="opcion" type="button" aria-pressed="true" data-resueltos="no">Pendientes</button>
+            <button class="opcion" type="button" aria-pressed="false" data-resueltos="si">Resueltos</button>
+        </div>
+        <p id="sin-mensajes" role="status" hidden></p>
+        <ul class="mensajes" id="lista-mensajes"></ul>
+    </div>
+
+    <div class="vista" id="registro" hidden>
+        <div>
+            <h1>Registro</h1>
+            <p class="suave">Los últimos 100 cambios hechos por administradores.</p>
+        </div>
+        <p id="sin-acciones" hidden>Todavía no hay ninguno.</p>
+        <ul class="registro" id="acciones"></ul>
+    </div>
+
+    <div class="vista" id="ficha" hidden>
+        <a class="volver" id="volver" href="#negocios">Volver a la lista</a>
+        <div id="ficha-contenido"></div>
+    </div>
+</main>
+</body>
+</html>

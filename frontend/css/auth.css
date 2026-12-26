@@ -1,0 +1,165 @@
+/* Registro e inicio de sesión */
+
+.acceso-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 1.75rem 1.25rem 3rem;
+}
+
+.acceso-formulario > .marca {
+    align-self: flex-start;
+}
+
+.acceso-contenido {
+    width: 100%;
+    max-width: 25rem;
+    margin: auto;
+}
+
+.acceso-contenido h1 {
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+}
+
+.acceso-contenido > .entrada {
+    margin-top: 0.5rem;
+    color: var(--tinta-suave);
+}
+
+.formulario {
+    display: grid;
+    gap: 1.25rem;
+    margin: 1.75rem 0;
+}
+
+.campo-clave {
+    position: relative;
+}
+
+.campo-clave input {
+    padding-right: 6rem;
+}
+
+.campo-clave .boton-texto {
+    position: absolute;
+    inset: 0.25rem 0.25rem 0.25rem auto;
+    font-size: 0.9375rem;
+}
+
+.cambio a {
+    font-weight: 700;
+}
+
+/* Ejemplo de reserva: decorativo, solo cuando hay sitio */
+.muestra {
+    display: none;
+}
+
+@media (min-width: 60rem) {
+    .acceso {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 100vh;
+    }
+
+    .acceso-formulario {
+        padding: 2rem 4rem;
+    }
+
+    .muestra {
+        margin: 1rem 1rem 1rem 0;
+        border-radius: 2rem;
+        display: grid;
+        place-content: center;
+        justify-items: stretch;
+        gap: 2.5rem;
+        grid-template-columns: minmax(0, 28rem);
+        padding: 3rem 1.5rem;
+        background: var(--verde);
+    }
+
+    .muestra-lema {
+        font-family: var(--titulos);
+        font-size: clamp(2.75rem, 4.6vw, 4.25rem);
+        font-weight: 700;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        color: var(--papel);
+    }
+
+    .muestra-tarjeta {
+        display: grid;
+        gap: 1.25rem;
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+        background: var(--papel);
+    }
+
+    .muestra-servicio {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+
+    .muestra-servicio small {
+        display: block;
+        font-size: 0.9375rem;
+        font-weight: 400;
+        color: var(--tinta-suave);
+    }
+
+    .muestra-dias,
+    .muestra-horas {
+        display: grid;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .muestra-dias {
+        grid-template-columns: repeat(5, 1fr);
+        font-size: 0.875rem;
+        line-height: 1.3;
+    }
+
+    .muestra-dias span {
+        padding: 0.625rem 0;
+        border-radius: 0.625rem;
+        background: var(--menta);
+    }
+
+    .muestra-dias b {
+        display: block;
+        font-size: 1.0625rem;
+    }
+
+    .muestra-horas {
+        grid-template-columns: repeat(3, 1fr);
+        font-weight: 600;
+    }
+
+    .muestra-horas span {
+        padding: 0.875rem 0;
+        border-radius: 0.875rem;
+        background: var(--menta-fuerte);
+    }
+
+    .muestra .elegido {
+        background: var(--naranja);
+    }
+}
+
+.campo > .boton-texto {
+    justify-self: start;
+    padding-inline: 0;
+    font-size: 0.9375rem;
+}
+
+.boton-texto:disabled {
+    color: var(--tinta-suave);
+    cursor: default;
+}
+
+.cambio {
+    margin-top: 1rem;
+}

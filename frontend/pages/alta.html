@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Dar de alta un negocio | CitaSencilla</title>
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="modulepreload" href="../js/api.js">
+    <link rel="modulepreload" href="../js/config.js">
+    <link rel="modulepreload" href="../js/session.js">
+    <link rel="modulepreload" href="../js/forms.js">
+    <link rel="modulepreload" href="../js/page.js">
+    <script type="module" src="../js/alta.js"></script>
+    <script type="module" src="../js/chat.js"></script>
+</head>
+<body>
+<header class="cabecera">
+    <nav aria-label="Principal">
+        <a class="marca" href="negocios.html"><img src="../assets/img/logo.svg" alt=""><span>CitaSencilla</span></a>
+        <a href="negocios.html">Negocios</a>
+        <a href="citas.html">Mis citas</a>
+        <a class="cuenta" href="cuenta.html">Ajustes</a>
+        <button class="boton-texto" type="button" id="salir">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="contenido contenido-formulario">
+    <div>
+        <h1>Da de alta tu negocio</h1>
+        <p class="suave">Revisamos cada solicitud antes de publicarla. Es gratis y no pedimos tarjeta.</p>
+    </div>
+
+    <div id="solicitudes"></div>
+
+    <form class="formulario-alta" id="formulario" novalidate hidden>
+        <p class="aviso" id="aviso" role="alert" hidden></p>
+        <div class="campo">
+            <label for="nombre">Nombre del negocio</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="organization" maxlength="255" required aria-describedby="nombre-error">
+            <span class="error" id="nombre-error"></span>
+        </div>
+        <div class="campo">
+            <label for="tipo">Tipo de negocio</label>
+            <select id="tipo" name="tipo" required aria-describedby="tipo-error">
+                <option value="">Elige uno</option>
+                <option value="HAIR_SALON">Peluquería</option>
+                <option value="BARBERSHOP">Barbería</option>
+                <option value="BEAUTY">Estética y uñas</option>
+                <option value="WELLNESS">Masajes y bienestar</option>
+                <option value="PERSONAL_TRAINING">Entrenamiento personal</option>
+                <option value="OTHER">Otros</option>
+            </select>
+            <span class="error" id="tipo-error"></span>
+        </div>
+        <div class="dos-campos">
+            <div class="campo">
+                <label for="direccion">Dirección</label>
+                <input id="direccion" name="direccion" type="text" autocomplete="street-address" maxlength="255" required aria-describedby="direccion-error">
+                <span class="error" id="direccion-error"></span>
+            </div>
+            <div class="campo">
+                <label for="telefono">Teléfono</label>
+                <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="telefono-error">
+                <span class="error" id="telefono-error"></span>
+            </div>
+        </div>
+        <div class="campo">
+            <label for="descripcion">Descripción <span class="suave">(opcional)</span></label>
+            <textarea id="descripcion" name="descripcion" rows="4" maxlength="255"></textarea>
+        </div>
+        <p class="ayuda">Al enviar la solicitud aceptas las <a href="condiciones.html" target="_blank">condiciones</a>, que incluyen el contrato sobre los datos de tus clientes.</p>
+        <button class="boton" type="submit" id="enviar">Enviar solicitud</button>
+    </form>
+</main>
+</body>
+</html>
