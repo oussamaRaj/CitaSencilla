@@ -45,7 +45,7 @@ Web para pedir cita online en peluquerías, barberías, centros de estética y n
 - **Dos personas no pueden coger la misma hora.** Se comprueba en el servicio y además lo impide una restricción en PostgreSQL, por si llegan a la vez.
 - **Cada negocio solo ve lo suyo.** Los permisos se comprueban en el servidor en cada petición, no solo en la pantalla.
 - **Cuentas protegidas:** contraseñas cifradas con BCrypt, verificación por correo, límite de intentos, cierre de sesiones al cambiar la contraseña y código del móvil para el administrador.
-- **161 pruebas automáticas** contra un PostgreSQL temporal de verdad: permisos, reservas simultáneas, avisos y reglas de negocio.
+- **166 pruebas automáticas** contra un PostgreSQL temporal de verdad: permisos, reservas simultáneas, avisos y reglas de negocio.
 
 ## Carpetas
 

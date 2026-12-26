@@ -38,16 +38,19 @@ public class LoginAttemptService {
 
     private final Map<String, Attempts> failures = new ConcurrentHashMap<>();
 
-    public void checkAllowed(String email, String address) {
-        if (count(accountKey(email, address)) >= MAX_PER_ACCOUNT
-                || count(network(address)) >= MAX_PER_ADDRESS) {
+    // Se cuenta antes de comprobar la contraseña. Si se contara después, mil intentos a la vez pasarían todos
+    public void startAttempt(String email, String address) {
+        countOrStop(accountKey(email, address), MAX_PER_ACCOUNT);
+        if (!tryCount(network(address), MAX_PER_ADDRESS, WINDOW)) {
+            giveBack(accountKey(email, address));
             throw new TooManyLoginAttemptsException();
         }
     }
 
-    public void registerFailure(String email, String address) {
-        increment(accountKey(email, address));
-        increment(network(address));
+    // La contraseña era buena, aunque falte algún código: ese intento no cuenta
+    public void attemptWasRight(String email, String address) {
+        giveBack(accountKey(email, address));
+        giveBack(network(address));
     }
 
     public void registerSuccess(String email, String address) {
@@ -62,14 +65,12 @@ public class LoginAttemptService {
 
     // Contraseñas y códigos de una cuenta concreta, sin importar desde dónde se prueben.
     // Solo llega aquí quien ya tiene la contraseña o una sesión abierta.
-    public void checkSecretAllowed(Long userId) {
-        if (count(secretKey(userId)) >= MAX_PER_ACCOUNT) {
-            throw new TooManyLoginAttemptsException();
-        }
+    public void startSecretAttempt(Long userId) {
+        countOrStop(secretKey(userId), MAX_PER_ACCOUNT);
     }
 
-    public void registerSecretFailure(Long userId) {
-        increment(secretKey(userId));
+    public void secretAttemptWasRight(Long userId) {
+        giveBack(secretKey(userId));
     }
 
     public void registerSecretSuccess(Long userId) {
@@ -91,9 +92,11 @@ public class LoginAttemptService {
     public void registerEmailSent(String email, String address) {
         checkEmailAllowed(email, address);
         String account = String.valueOf(email).toLowerCase(Locale.ROOT);
-        increment("correo|" + account);
-        increment("correo-dia|" + account, DAY);
-        increment("correo-red|" + network(address));
+        countOrStop("correo|" + account, MAX_EMAILS_PER_ACCOUNT);
+        countOrStop("correo-red|" + network(address), MAX_EMAILS_PER_ADDRESS);
+        if (!tryCount("correo-dia|" + account, MAX_EMAILS_PER_ACCOUNT_AND_DAY, DAY)) {
+            throw new TooManyLoginAttemptsException();
+        }
     }
 
     // Cada intento de registro cuenta, también los que fallan: dicen si un correo ya tiene cuenta
@@ -112,19 +115,13 @@ public class LoginAttemptService {
 
     // "Hemos recibido tu aviso" puede ir a un correo que no es de quien escribe: pocos al día, desde donde sea
     public boolean allowReceipt(String email) {
-        String key = "acuse|" + email.toLowerCase(Locale.ROOT);
-        if (count(key) >= MAX_RECEIPTS_PER_EMAIL_AND_DAY) {
-            return false;
-        }
-        increment(key, DAY);
-        return true;
+        return tryCount("acuse|" + email.toLowerCase(Locale.ROOT), MAX_RECEIPTS_PER_EMAIL_AND_DAY, DAY);
     }
 
     private void countOrStop(String key, int max) {
-        if (count(key) >= max) {
+        if (!tryCount(key, max, WINDOW)) {
             throw new TooManyLoginAttemptsException();
         }
-        increment(key);
     }
 
     private String secretKey(Long userId) {
@@ -138,19 +135,27 @@ public class LoginAttemptService {
                 : attempts.count();
     }
 
-    private void increment(String key) {
-        increment(key, WINDOW);
-    }
-
-    private void increment(String key, Duration window) {
+    // Mira el límite y suma en un solo paso: dos peticiones a la vez no pueden usar el mismo hueco
+    private boolean tryCount(String key, int max, Duration window) {
         Instant now = Instant.now();
+        boolean[] counted = {false};
         if (failures.size() > CLEANUP_SIZE) {
             failures.values().removeIf(attempts -> !attempts.expiresAt().isAfter(now));
         }
-        failures.compute(key, (k, attempts) ->
-                attempts == null || !attempts.expiresAt().isAfter(now)
-                        ? new Attempts(1, now.plus(window))
-                        : new Attempts(attempts.count() + 1, attempts.expiresAt()));
+        failures.compute(key, (k, attempts) -> {
+            boolean first = attempts == null || !attempts.expiresAt().isAfter(now);
+            counted[0] = first || attempts.count() < max;
+            if (!counted[0]) {
+                return attempts;
+            }
+            return first ? new Attempts(1, now.plus(window)) : new Attempts(attempts.count() + 1, attempts.expiresAt());
+        });
+        return counted[0];
+    }
+
+    private void giveBack(String key) {
+        failures.computeIfPresent(key, (k, attempts) ->
+                attempts.count() <= 1 ? null : new Attempts(attempts.count() - 1, attempts.expiresAt()));
     }
 
     private String accountKey(String email, String address) {

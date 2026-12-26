@@ -86,6 +86,7 @@ public class AppointmentService {
         User client = new User();
         client.setId(businessAccess.currentUserId());
 
+        userRepository.lockById(client.getId());
         appointment.setId(null);
         appointment.setClient(client);
         appointment.setStatus(AppointmentStatus.PENDING);
@@ -167,6 +168,7 @@ public class AppointmentService {
         checkNotStarted(appointment);
         boolean canManage = businessAccess.canManage(appointment.getBusiness().getId());
         LocalDateTime previousStart = startOf(appointment);
+        userRepository.lockById(businessAccess.currentUserId());
         checkNewService(appointment, updatedAppointment.getOfferedService());
 
         appointment.setAppointmentDate(updatedAppointment.getAppointmentDate());
@@ -458,6 +460,7 @@ public class AppointmentService {
         checkNotStarted(appointment);
         LocalDateTime previousStart = startOf(appointment);
         boolean canManage = businessAccess.canManage(appointment.getBusiness().getId());
+        userRepository.lockById(businessAccess.currentUserId());
 
         if (dto.getAppointmentDate() != null) {
             appointment.setAppointmentDate(dto.getAppointmentDate());

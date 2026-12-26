@@ -39,15 +39,14 @@ public class AuthService {
 
     public String login(String email, String password, String emailCode, String code, String address) {
 
-        loginAttemptService.checkAllowed(email, address);
+        loginAttemptService.startAttempt(email, address);
 
         User user = userRepository.findByEmail(email).orElse(null);
 
         if (!passwordChecker.matches(user, password)) {
-
-            loginAttemptService.registerFailure(email, address);
             throw new BadCredentialsException("Credenciales incorrectas");
         }
+        loginAttemptService.attemptWasRight(email, address);
 
         if (user.isBlocked()) {
             throw new AccountBlockedException();

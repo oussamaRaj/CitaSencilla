@@ -66,13 +66,13 @@ public class AccountService {
 
     // Pide la contraseña para que nadie pueda llenar de correos a otra persona
     public void resendVerification(String email, String password, String address) {
-        loginAttemptService.checkAllowed(email, address);
+        loginAttemptService.startAttempt(email, address);
         User user = userRepository.findByEmail(email).orElse(null);
 
         if (!passwordChecker.matches(user, password)) {
-            loginAttemptService.registerFailure(email, address);
             throw new BadCredentialsException("Credenciales incorrectas");
         }
+        loginAttemptService.attemptWasRight(email, address);
         if (!user.isEmailVerified()) {
             sendCode(user.getId(), user.getEmail(), CodePurpose.VERIFY_EMAIL, address);
         }
@@ -179,30 +179,30 @@ public class AccountService {
     }
 
     public void resetPassword(String email, String code, String newPassword, String address) {
-        loginAttemptService.checkAllowed(email, address);
         PasswordPolicy.check(newPassword, email);
+        loginAttemptService.startAttempt(email, address);
         User user = userRepository.findByEmail(email).orElse(null);
         if (user == null) {
             passwordChecker.spendTime();
         }
 
         if (user == null || !codeService.consume(user.getId(), CodePurpose.RESET_PASSWORD, code)) {
-            loginAttemptService.registerFailure(email, address);
             throw new IllegalArgumentException(WRONG_CODE);
         }
 
+        loginAttemptService.attemptWasRight(email, address);
         userService.resetPassword(user.getId(), newPassword);
         loginAttemptService.registerSuccess(email, address);
     }
 
     private void checkCurrentPassword(Long userId, String password) {
-        loginAttemptService.checkSecretAllowed(userId);
+        loginAttemptService.startSecretAttempt(userId);
         User user = userService.findUser(userId);
 
         if (password == null || !passwordEncoder.matches(password, user.getPassword())) {
-            loginAttemptService.registerSecretFailure(userId);
             throw new IllegalArgumentException("La contraseña actual no es correcta");
         }
+        loginAttemptService.secretAttemptWasRight(userId);
     }
 
     private void sendCode(Long userId, String email, CodePurpose purpose, String address) {

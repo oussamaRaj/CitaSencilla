@@ -10,6 +10,15 @@ import org.springframework.http.HttpMethod;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
@@ -184,6 +193,78 @@ class SecurityTest extends IntegrationTest {
                 "{\"email\": \"%s\", \"password\": \"no-es-esta\"}".formatted(email), "10.7.9." + i)
                 .andExpect(status().isUnauthorized());
         return System.nanoTime() - start;
+    }
+
+    // ---------- Muchas peticiones a la vez ----------
+
+    private List<Integer> allAtOnce(int people, Callable<Integer> request) throws Exception {
+        CountDownLatch ready = new CountDownLatch(people);
+        List<Callable<Integer>> tasks = Collections.nCopies(people, () -> {
+            ready.countDown();
+            ready.await();
+            return request.call();
+        });
+        List<Integer> statuses = new ArrayList<>();
+        try (ExecutorService executor = Executors.newFixedThreadPool(people)) {
+            for (Future<Integer> result : executor.invokeAll(tasks)) {
+                statuses.add(result.get());
+            }
+        }
+        return statuses;
+    }
+
+    @Test
+    void guessingPasswordsAllAtOnceIsStoppedToo() throws Exception {
+        String email = newUser(Role.CLIENTE).getEmail();
+        List<Integer> statuses = allAtOnce(30, () -> call(HttpMethod.POST, "/api/auth/login", null,
+                "{\"email\": \"%s\", \"password\": \"no-es-esta\"}".formatted(email), "10.7.10.1")
+                .andReturn().getResponse().getStatus());
+
+        assertThat(statuses).filteredOn(code -> code == 401).hasSize(5);
+        assertThat(statuses).filteredOn(code -> code == 429).hasSize(25);
+    }
+
+    @Test
+    void guessingTheCurrentPasswordAllAtOnceIsStoppedToo() throws Exception {
+        User user = newUser(Role.CLIENTE);
+        List<Integer> statuses = allAtOnce(30, () -> post("/api/users/" + user.getId() + "/password-code", user,
+                "{\"currentPassword\": \"no-es-esta\"}").andReturn().getResponse().getStatus());
+
+        assertThat(statuses).filteredOn(code -> code == 400).hasSize(5);
+    }
+
+    @Test
+    void theRightPasswordDoesNotUseUpAttempts() throws Exception {
+        User user = newUser(Role.CLIENTE);
+        for (int i = 0; i < 12; i++) {
+            call(HttpMethod.POST, "/api/auth/login", null, "{\"email\": \"%s\", \"password\": \"%s\"}"
+                    .formatted(user.getEmail(), PASSWORD), "10.7.10.2").andExpect(status().isOk());
+        }
+    }
+
+    @Test
+    void bookingAllAtOnceDoesNotSkipTheLimit() throws Exception {
+        Shop shop = newShop();
+        User client = newUser(Role.CLIENTE);
+        Iterator<String> times = List.of("09:00", "10:00", "11:00", "12:00", "13:00", "16:00", "17:00", "18:00").iterator();
+        allAtOnce(8, () -> {
+            String time;
+            synchronized (times) {
+                time = times.next();
+            }
+            return book(client, shop, nextMonday(), time).andReturn().getResponse().getStatus();
+        });
+
+        assertThat(appointments.findByBusinessId(shop.id())).hasSize(5);
+    }
+
+    @Test
+    void oneBusinessRequestAtATime() throws Exception {
+        User user = newUser(Role.CLIENTE);
+        List<Integer> statuses = allAtOnce(8, () -> post("/api/businesses", user,
+                "{\"name\": \"Peluquería\", \"type\": \"HAIR_SALON\"}").andReturn().getResponse().getStatus());
+
+        assertThat(statuses).filteredOn(code -> code == 200).hasSize(1);
     }
 
     // ---------- Servidor ----------

@@ -97,12 +97,11 @@ public class TwoFactorService {
      */
     @Transactional
     public boolean isValidCode(User user, String code) {
-        loginAttemptService.checkSecretAllowed(user.getId());
+        loginAttemptService.startSecretAttempt(user.getId());
 
         Long step = totpService.findStep(user.getTotpSecret(), code, Instant.now());
 
         if (step == null || userRepository.useTotpStep(user.getId(), step) == 0) {
-            loginAttemptService.registerSecretFailure(user.getId());
             return false;
         }
 
@@ -111,12 +110,12 @@ public class TwoFactorService {
     }
 
     private void checkPassword(User user, String password) {
-        loginAttemptService.checkSecretAllowed(user.getId());
+        loginAttemptService.startSecretAttempt(user.getId());
 
         if (password == null || !passwordEncoder.matches(password, user.getPassword())) {
-            loginAttemptService.registerSecretFailure(user.getId());
             throw new IllegalArgumentException("La contraseña no es correcta");
         }
+        loginAttemptService.secretAttemptWasRight(user.getId());
     }
 
     private void checkDisabled(User user) {

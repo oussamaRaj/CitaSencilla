@@ -2,8 +2,10 @@ package com.citafacil.repository;
 
 import com.citafacil.entity.user.Role;
 import com.citafacil.entity.user.User;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Limit;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -14,6 +16,11 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmail(String email);
+
+    // Lo que hace una misma persona a la vez va de uno en uno: si no, se saltaría los límites (citas, solicitudes)
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from User u where u.id = :id")
+    Optional<User> lockById(@Param("id") Long id);
 
     // Las cuentas eliminadas no tienen datos: no se cuentan ni se buscan
     @Query("select count(u) from User u where u.role = :role and u.email not like '%@eliminada.invalid'")

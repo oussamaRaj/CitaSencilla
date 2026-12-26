@@ -71,7 +71,7 @@ public class BusinessService {
             ownerId = business.getOwner().getId();
         }
 
-        User owner = userRepository.findById(ownerId)
+        User owner = userRepository.lockById(ownerId)
                 .orElseThrow(() -> new IllegalArgumentException("Propietario no encontrado"));
 
         business.setId(null);
