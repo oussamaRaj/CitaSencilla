@@ -27,7 +27,7 @@ public class FrontendConfig implements WebMvcConfigurer {
     // Solo se publican estas carpetas, no todo lo que haya en frontend
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/*.html")
+        registry.addResourceHandler("/*.html", "/robots.txt", "/sitemap.xml")
                 .addResourceLocations("file:../frontend/", "file:frontend/")
                 .setCacheControl(CacheControl.noCache());
 

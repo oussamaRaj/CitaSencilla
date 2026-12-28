@@ -64,7 +64,7 @@ public class SecurityConfig {
 
                         // La web (FrontendConfig). Los datos siguen protegidos en /api
                         .requestMatchers(HttpMethod.GET,
-                                "/", "/*.html", "/css/**", "/js/**", "/pages/**", "/assets/**"
+                                "/", "/*.html", "/robots.txt", "/sitemap.xml", "/css/**", "/js/**", "/pages/**", "/assets/**"
                         ).permitAll()
 
                         // Usuarios: listado completo solo ADMIN

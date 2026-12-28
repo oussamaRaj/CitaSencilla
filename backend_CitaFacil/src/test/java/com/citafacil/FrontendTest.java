@@ -61,4 +61,13 @@ class FrontendTest extends IntegrationTest {
         assertThat(get("/pages/privacidad.html", null).andReturn().getResponse().getContentAsString())
                 .contains("data-titular=\"nombre\"", "href=\"aviso-legal.html\"");
     }
+
+    // Google los pide sin sesión. El aviso legal no va en el mapa: lleva datos personales
+    @Test
+    void searchEnginesFindTheMap() throws Exception {
+        String robots = get("/robots.txt", null).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(robots).contains("Disallow: /api/", "Sitemap: https://citasencilla.es/sitemap.xml");
+        String map = get("/sitemap.xml", null).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(map).contains("<loc>https://citasencilla.es/</loc>").doesNotContain("aviso-legal");
+    }
 }

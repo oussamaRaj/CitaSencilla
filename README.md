@@ -4,7 +4,7 @@ Web para pedir cita online en peluquerías, barberías, centros de estética y n
 
 ![Portada de CitaSencilla](capturas/portada.png)
 
-**Estado:** terminada y a punto de publicarse. Novedades en [Instagram](https://www.instagram.com/citasencilla.es/).
+**Web:** [citasencilla.es](https://citasencilla.es), abierta desde el 28 de diciembre de 2026. Novedades en [Instagram](https://www.instagram.com/citasencilla.es/).
 
 ## Qué hace
 
@@ -39,13 +39,14 @@ Web para pedir cita online en peluquerías, barberías, centros de estética y n
 | Base de datos | PostgreSQL 16, con migraciones de Flyway |
 | Frontend | HTML, CSS y JavaScript, sin framework |
 | Pagos (apagados) | Stripe |
+| Servidor | Linux (Ubuntu), Docker y Caddy, con HTTPS y copia de seguridad diaria |
 
 ## Lo más interesante del código
 
 - **Dos personas no pueden coger la misma hora.** Se comprueba en el servicio y además lo impide una restricción en PostgreSQL, por si llegan a la vez.
 - **Cada negocio solo ve lo suyo.** Los permisos se comprueban en el servidor en cada petición, no solo en la pantalla.
 - **Cuentas protegidas:** contraseñas cifradas con BCrypt, verificación por correo, límite de intentos, cierre de sesiones al cambiar la contraseña y código del móvil para el administrador.
-- **166 pruebas automáticas** contra un PostgreSQL temporal de verdad: permisos, reservas simultáneas, avisos y reglas de negocio.
+- **167 pruebas automáticas** contra un PostgreSQL temporal de verdad: permisos, reservas simultáneas, avisos y reglas de negocio.
 
 ## Carpetas
 
