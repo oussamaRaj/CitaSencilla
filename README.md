@@ -4,7 +4,7 @@ Web para pedir cita online en peluquerías, barberías, centros de estética y n
 
 ![Portada de CitaSencilla](capturas/portada.png)
 
-**Web:** [citasencilla.es](https://citasencilla.es), abierta desde el 28 de diciembre de 2026. Novedades en [Instagram](https://www.instagram.com/citasencilla.es/).
+**Web:** [citasencilla.es](https://citasencilla.es), abierta desde el 28 de diciembre de 2026. Novedades en [Instagram](https://www.instagram.com/cita.sencilla/).
 
 ## Qué hace
 
